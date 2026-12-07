@@ -1,0 +1,55 @@
+{
+ "hinweis": "Versiegelte Orakel (sha256, VOR-Runden-Commits) + Konstanten-Siegel. Erwart-Werte eines Orakels werden jeweis NACH der zugehoerigen Runde veroeffentlicht (Anti-Papagei).",
+ "siegel": [
+  {
+   "commit": "M1_Orakel_D1_QINFO",
+   "siegel_txt_sha256": "848f4fca888a56808fbdf2eed27616876b6a3a14649851fb50c1472965ff4ef7",
+   "inhalt": "mining_d1_qinfo_orakel.json\ncontent_sha256: 9f750a30670da1c69370eecca2b7ab2c7dc264dc127f1f6c8a7db70a0691f41b\nts: 2026-11-14T23:37:54\n\nVERIFIKATION 18.11.2026 ~11:5x (Qwen, D1-Auswertung): content_sha256-Methode geklaert =\nsha256(json.dumps(obj['orakel'], ensure_ascii=False, sort_keys=True)) -- NICHT Datei-Bytes\n(Get-FileHash = 37d0744c... waere Datei-Ebene). Siegel-Wert aus Datei-Inhalt REPRODUZIERT =\nMATCH. Datei unveraendert seit Versiegelung (Created=LastWrite 14.11. 23:37:54), F:-Original\nbyte-identisch zu G:-Kopie. Integritaet BESTAETIGT, kein Befund. Lehre: kuenftige Siegel =\nByte-Hash DER DATEI + Methoden-Vermerk (D2/D3 machen es bereits so).\n"
+  },
+  {
+   "commit": "M1_Orakel_D2_LINALG",
+   "siegel_txt_sha256": "5311aa4069f8a4cbb3ce2e944741296a154790b2420f6facb3d90abe68605b18",
+   "inhalt": "﻿ORAKEL M1_D2_LINALG_20261119\nDatei: mining_d2_linalg_orakel.json\nsha256: 756670AA1889EE3202B187ED6D7152EB5ED95668062AEEBE0D8FA5D7F6589084\nErstellt: 15.11.2026 ~19:5x (Qwen)\nNachrechnungs-Beleg: d2_orakel_builder.py (kopiert, 7/7 Asserts PASS; fing 2 eigene Rechenfehler V2-Index/V5-Norm = L99-Disziplin wirkt)\nRunde: Do 19.11. 10:00 (Task-Registrierung NACH Iron-Pre-Review)\nBuilder!=Judge: Iron sieht Orakel NICHT vor Runde.\n"
+  },
+  {
+   "commit": "M1_Orakel_D3_THERMO",
+   "siegel_txt_sha256": "d2b4caf99a0f3f9b25e496df9bfc963647a7cdc4b9ba389db299497d28c38f35",
+   "inhalt": "﻿ORAKEL M1_D3_THERMO_20261120\nDatei: mining_d3_thermo_orakel.json\nsha256: D4F0316BA4E6DA96495694EC9419A6C952B3E2976E4B19C75A65881C6C201AE8\nErstellt: 15.11.2026 ~20:1x (Qwen)\nNachrechnungs-Beleg: d3_orakel_builder.py (kopiert, 7/7 Asserts PASS first-try, R=8.314)\nRunde: Fr 20.11. 10:00 (Task-Registrierung NACH Iron-Pre-Review)\nBuilder!=Judge: Iron sieht Orakel NICHT vor Runde.\n"
+  },
+  {
+   "commit": "M1_Orakel_D4_ALGO",
+   "siegel_txt_sha256": "4df87e405a76b9adb7e4659354568529bf68c77c1097d66a3f3b267934c717a9",
+   "inhalt": "mining_d4_algo_orakel.json\nsha256(Datei-Bytes, D2/D3-Methode): 82ef71d9d3e184ec6c9e84ada9e7e021282fb19bd0dfc7f18426fd51979a0edf\nts: 2026-11-21T04:05:06\nbuilder: temp/d4_orakel_builder.py — 12 Asserts PASS (L99)\nCJK-Gate: clean\n"
+  },
+  {
+   "commit": "M1_Orakel_D5_DEGRAM",
+   "siegel_txt_sha256": "566035ccbe83b7bdc1dde828a6752041c711af9081434ad7a41d0c36f7ede919",
+   "inhalt": "mining_d5_degram_orakel.json\nsha256(Datei-Bytes, D2/D3/D4-Methode): 5a206e3b11d3e2aa4d11408f044fb9c16eb488d35963d26469f7ceb389bcf828\nts: 2026-11-21T04:27:25\nbuilder: temp/d5_orakel_builder.py — Struktur-Asserts PASS (ß/ss-Wortliste, TeKaMoLo-Beispiel, Kasus-Fragewörter, 6 Tempora) + CJK-Gate clean\n"
+  },
+  {
+   "commit": "M1_Orakel_EN",
+   "siegel_txt_sha256": "324b7a536df165d5bd8a3d7fab8a93d0bd61ee3e30f967b7a845bdcbbf87b473",
+   "inhalt": "ORAKEL: mining_en_gram_orakel.json (MINING-Runde EN, Englische Grammatik-Logik)\nSHA256: 2e4971f9900fa0e4f3f5a59cd61beab00ab8f8629c6678e5165ed17699cfc4c3\nGEBAUT: Qwen 06.12.2026 ~19:5x (Eigen-Autorschaft: eigene Definitionen/Beispiele)\nBUILDER-ASSERTS: 7 Vektoren, je >=4 Erwart-Punkte, CJK 0 — PASS\nBEWERTUNG: Qwen gegen dieses Orakel nach Runde (07.12. 13:00); Gate >=5/7 Vektoren orakel-exakt\nREGELN: Schluessel-Begriff ODER semantisch aequivalent ODER korrektes eigenes Beispiel;\nungrammatisches Beispiel kostet Vektor; Fremd-Sprach-Latte (nicht D5-Muttersprachen-Latte)\nCOMMIT-ZEIT: 2026-12-06 17:51:36\n"
+  },
+  {
+   "commit": "EICH_KONSTANTEN_v1",
+   "siegel": "3fd4df3e427027dbfc7f69d39fb0341a",
+   "siegel_update_0612": {
+    "methode": "md5(json.dumps(konstanten, ensure_ascii=False, sort_keys=True)) — offengelegt, Qwen",
+    "wert": "463bfec26c1d0f3769e9568961c561af",
+    "ts_utc": "2026-12-06T16:20:54Z",
+    "vor_korrektur_wert": "763469d41db0f5791804e204c02d33f8"
+   },
+   "konstanten_namen": [
+    "dse_collapse_gate_Vmin",
+    "dse_decoherence_rate_gamma",
+    "esf_damping_gamma",
+    "readout_eps0",
+    "readout_eps1",
+    "ry_angle_offset",
+    "ry_angle_scale"
+   ],
+   "datei_sha256": "894fd063d20c9cb298a7dc1c8bc5c07ddee4fb590e61c53eb2d8cfd6c87659c9"
+  }
+ ]
+}

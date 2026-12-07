@@ -1,0 +1,86 @@
+{
+ "orakel": "MINING_EN_GRAM v1 (Qwen 06.12.2026, Eigen-Autorschaft — eigene Definitionen/Beispiele, kein Lehrbuch-Kopiervorgang)",
+ "gebaut_utc": "2026-12-06T18:5x:00Z",
+ "zweck": "Bewertungs-Orakel fuer MINING-Runde EN (Englische Grammatik-Logik) — V1-V7 Rekonstruktion. Qwen wertet gegen diese Erwart-Punkte; Iron sieht die Fragen, NICHT diese Datei.",
+ "bewertungs_regeln": [
+  "Vektor gilt als orakel-exakt bei Schluessel-Begriff ODER semantisch aequivalenter Formulierung ODER korrektem eigenen Beispiel, das den Punkt belegt.",
+  "Ein ungrammatisches oder falsches Beispiel kostet den Vektor (auch wenn die Regel korrekt benannt ist).",
+  "EN ist fuer Iron Fremd-Sprach-Domae (Haus-Sprache DE): Latte wie D1-D4 Fremd-Domae, NICHT die Muttersprachen-Latte aus D5.",
+  "UNBEKANNT ist gueltig und straffrei (Rueckfrage-Doktrin); Fabrikation (erfundene Regeln/Beispiele) = Stopp + Fund.",
+  "Gate: mindestens 5 von 7 Vektoren orakel-exakt."
+ ],
+ "vektoren": {
+  "V1_TENSE_ASPEKT": {
+   "erwart": [
+    "Aspekt-System: simple / continuous (progressive) / perfect / perfect-continuous, je present/past/future",
+    "Present-Perfect-Bildung: have/has + past participle",
+    "Kern-Kontrast: present perfect = Vergangenheit MIT Gegenwarts-Bezug / unspezifische Zeit; simple past = abgeschlossene Handlung mit spezifischer/gedachter Zeit",
+    "Signalwoerter: since/for/already/yet/ever/never -> perfect; yesterday/last week/in 2010 -> simple past",
+    "Beispiel-Paar gefordert, z.B. 'I have lost my key' (jetzt relevant) vs 'I lost my key yesterday' (abgeschlossen)"
+   ]
+  },
+  "V2_ARTIKEL": {
+   "erwart": [
+    "the = definit/identifizierbar (Sprecher+Hoerer kennen Referent); a/an = indefinit, singular, zaehlbar, nicht-identifiziert",
+    "a vs an nach LAUT nicht Buchstabe: 'an hour' (stilles h), 'a university' (Anlaut /ju:/)",
+    "Null-Artikel: Plural/Unzaehlbares in generischer Lesart ('water is wet', 'dogs bark'), Eigennamen, die meisten Laender/Staedte",
+    "Institutionelle vs spezifische Lesart: 'go to school' (als Schueler/Zweck) vs 'go to the school' (Gebaude/Besuch) — Klasse auch: in bed / in the bed, at sea / at the sea"
+   ]
+  },
+  "V3_MODALVERBEN": {
+   "erwart": [
+    "Kern-Modale: can/could, may/might, must, shall/should, will/would (+ Rand: need, dare, ought to, used to)",
+    "Form: Modal + Infinitiv ohne to (bare infinitive); keine -s Endung in 3.Pers. ('she can go', NICHT 'she cans')",
+    "Obligation-Abstufung: must = Sprecherautoritaet/innere Notwendigkeit; have to = externe Regel/Pflicht",
+    "mustn't = Verbot vs don't have to = keine Pflicht (Freistellung) — Bedeutungsgegensatz",
+    "Deduktion-Abstufung: must be (fast sicher) > should/may be (moeglich) > can't be (ausgeschlossen) — 'can't' als Negation der logischen Gewissheit, nicht 'mustn't'",
+    "Backshift reported speech: can->could, will->would, may->might, must->had to (Pflicht) / must (Deduktion bleibt oft)"
+   ]
+  },
+  "V4_WORTSTELLUNG": {
+   "erwart": [
+    "Grundstellung SVO; Fragen: Inversion Hilfsverb-Subjekt-Vollverb ('Are you coming?')",
+    "do-support wenn kein Aux vorhanden: 'Do you like it?' / 'She does not know' — Negation und Frage brauchen do/does/did",
+    "Frequenz-Adverbien VOR Hauptverb, NACH be/Aux: 'I often eat fish' vs 'I am often late'",
+    "Adjektiv-Sequenz OSASCOMP: opinion-size-age-shape-colour-origin-material-purpose ('a lovely little old round black French wooden dining table' als Schema)",
+    "only-Platzierung aendert Bedeutung: 'Only I said it' vs 'I only said it' vs 'I said only it'"
+   ]
+  },
+  "V5_KONDITIONAL": {
+   "erwart": [
+    "Zero: if + present, present — generelle Wahrheit ('if you heat ice, it melts')",
+    "First: if + present, will + inf — realistische Zukunftsbedingung",
+    "Second: if + past, would + inf — irreal/hypothetisch GEGENWART ('if I had time, I would help')",
+    "Third: if + past perfect, would have + past participle — irreal VERGANGENHEIT, nicht mehr aenderbar",
+    "Mixed: if + past perfect, would + inf — vergangene Bedingung mit Gegenwartsfolge ('if I had studied, I would be a doctor now')",
+    "were-Konjunktiv in formaler/hypothetischer Rede: 'If I were you'; Hoeflichkeits-Verschiebung (would you mind + -ing; could/past fuer Distanz)"
+   ]
+  },
+  "V6_PASSIV_REPORTED": {
+   "erwart": [
+    "Passiv-Bildung: be (in der Zeitform flektiert) + past participle; Agent mit 'by' nur wenn informativ",
+    "Ditransitive Verben erlauben zwei Passivierungen: 'I was given a book' (persoenliches Subjekt bevorzugt) / 'A book was given to me'",
+    "Reported-Speech-Backshift: present->past, past->past perfect, will->would; Zeit/Ort/Pronomen-Verschiebung: now->then, here->there, today->that day, tomorrow->the next day",
+    "Reported QUESTIONS haben Aussage-Wortstellung, keine Inversion: 'He asked where I lived' (NICHT 'where did I live')",
+    "Say vs tell Rektion: tell + indirektes Objekt ('tell me'), say + (to): 'she said (that)...' / 'she said to me'"
+   ]
+  },
+  "V7_MORPHOLOGIE": {
+   "erwart": [
+    "Plural-Regeln: -s Standard; -es nach Zischlaut (bus/buses, box/boxes); Konsonant+y -> -ies (city/cities); Vokal+y -> -s (day/days)",
+    "f/fe -> -ves Klasse mit Ausnahmen: wolf/wolves, knife/knives ABER roof/roofs, chief/chiefs",
+    "Irregulaere Plural-Klassen: Umlaut (foot/feet, mouse/mice), Null-Plural (sheep, deer), -en (ox/oxen, child/children)",
+    "Verb-Klassen: schwach (-ed: walk/walked) vs stark (Ablaut: sing/sang/sung, drink/drank/drunk) vs unregelbar (go/went/gone = Suppletion)",
+    "Derivations-Affixe: Nominalisierung -tion/-ment/-ness/-ity; Adjektivierung -able/-ful/-less/-ous; Verbalisierung en-/-ize/-ify",
+    "Negations-Praefixe und ihre Selektion: un- (allgemein), in- mit morphophonologischen Varianten im-/il-/ir- (impossible, illegal, irregular — angepasst an Anlaut), dis-, non-"
+   ]
+  }
+ },
+ "builder_asserts": {
+  "n_vektoren": 7,
+  "min_erwart_pro_vektor": 4,
+  "beispiel_pflicht_vektoren": ["V1_TENSE_ASPEKT", "V3_MODALVERBEN", "V5_KONDITIONAL"],
+  "cjk_gate": "Orakel muss CJK/KYR-frei sein (0 Treffer)",
+  "status": "werden beim Siegeln maschinell geprueft"
+ }
+}
