@@ -1,0 +1,13 @@
+{
+ "ts_utc": "2026-12-08T11:31:36Z",
+ "zweck": "Public timestamp anchor of private journal roots (PUBLIC_VERIFY M3). Raw journals stay private; their sha256 are public. Anchor mechanism: GitHub public commit (Bitcoin/OpenTimestamps anchoring follows when ots-client Windows dep is fixed - tracked in BUG_FIX_LISTE).",
+ "sha256": {
+  "identity_gate_shadow.jsonl": "c710ef8020f0b1c4a64febe42720507ef23dd0273cd53067c0029b6c5bf6a844",
+  "score_kurve.jsonl": "cfeea9ab14f2eae168e0a39ed7b18c146e24e23d6d2052dd0e27d194ba1ad7ea",
+  "g7_best_erhaltung_trace.jsonl": "64f7e404286c246f0db8dc7ad9a87e6ba270ea263237b1d15739800e8020fc70",
+  "path_claim_journal.jsonl": "865827c078178188f8d82ca4d73d9e4a0dfcc162611e645e0939ebc0d09bea79",
+  "artefakt_claim_journal.jsonl": "5a78e0a1ddc823ed659c51494390c30ea34a774942f84bc33e215197ef71a7ee",
+  "sh_auto_gate_journal.jsonl": "64286dce61be903220928c2fd315692f174a0c147daa85c32b62a2bf0e80479f",
+  "FEHLER_LEDGER.md": "631d6fb6133239f6d3dbd63581bd58279e9f768bcae3fa461a89fdc59e0d0c55"
+ }
+}
