@@ -1,6 +1,6 @@
 {
- "hinweis": "Versiegelte Orakel (sha256, VOR-Runden-Commits) + Konstanten-Siegel. Erwart-Werte eines Orakels werden jeweis NACH der zugehoerigen Runde veroeffentlicht (Anti-Papagei).",
- "siegel": [
+ "note": "Sealed oracles (sha256, committed to backup media BEFORE the rounds) + calibration-constants seal. Oracle expected values are published only AFTER the corresponding round has run (anti-parroting rule). Internal source documents are in German (project working language); published raw-data fields are unmodified.",
+ "seals": [
   {
    "commit": "M1_Orakel_D1_QINFO",
    "siegel_txt_sha256": "848f4fca888a56808fbdf2eed27616876b6a3a14649851fb50c1472965ff4ef7",

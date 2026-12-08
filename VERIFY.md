@@ -1,36 +1,41 @@
-# VERIFY — Nachprüfung für Dritte (Quickstart)
+# VERIFY — Third-Party Verification Guide (Quickstart)
 
-## 1. Datei-Integrität
+How to independently verify the claims published in this repository.
+Note: internal source documents of the project are in German (working
+language); published raw-data fields are unmodified originals.
+
+## 1. File integrity
 ```
 certutil -hashfile qpu_jobs_public.json SHA256      # Windows
 sha256sum qpu_jobs_public.json                      # Linux/Mac
 ```
-Vergleiche mit den Hashes im Repo-Commit-Log (jeder Commit nennt die Hashes
-der enthaltenen Dateien — Änderungshistorie ist damit selbst die Hash-Kette).
+Compare against the hashes listed in the commit log — every commit names the
+SHA-256 of the files it contains, so the change history itself is the hash chain.
 
-## 2. Score-Kurve-Konsistenz
-`score_kurve_public.json`: jede Nacht = 228 Checks, 10 Dimensionen (0-100),
-fixer Seed 42, gates_ok nur bei Bestehen aller Hart-Gates. Prüfe: dims-Werte
-× Check-Zahlen der Dimensionen ergeben gesamt (z.B. C_code 95.5 = 21/22).
+## 2. Score-curve consistency
+`score_kurve_public.json`: each night = 228 checks across 10 dimensions (0–100),
+fixed seed 42, `gates_ok` only true when ALL hard gates pass. Cross-check:
+dimension values × per-dimension check counts must sum to `gesamt`
+(e.g. C_code 95.5 = 21/22).
 
-## 3. QPU-Rohdaten
-`qpu_jobs_public.json`: je Job counts (Summe = shots), Erwartungs-Tabellen
-(erwartung) und Urteil. Die Erwartung war VOR dem Job versiegelt (SHA-256 im
-siegel_register.json, Commit-Zeitstempel auf Backup-Medium). Job-IDs sind im
-IBM-Quantum-Konto des Betreibers auditierbar.
+## 3. QPU raw data
+`qpu_jobs_public.json`: per job the counts (sum = shots), the sealed expectation
+tables (`erwartung_iron`) and the verdict. Expectations were sealed (SHA-256,
+committed to backup media) BEFORE the jobs ran — see `siegel_register.json`.
+Job IDs are auditable inside the operator's IBM Quantum account.
 
-## 4. Orakel-Beispiel
-`orakel_mining_en_VERBRAUCHT.json`: sha256 = 2e4971f9...c4c3 — identisch zum
-SIEGEL-Eintrag (Commit VOR der Runde). Die Runde lief am 07.12.; Publikation
-der Erwart-Werte erst danach (Anti-Papagei).
+## 4. Oracle example (anti-parroting timing)
+`mining_en_oracle_USED.json`: sha256 = 2e4971f9...c4c3 — identical to the seal
+entry (committed before the round). The round ran on 2026-12-07; the expected
+values were published only AFTER it finished.
 
-## 5. Lokale Simulation (nachbaubar)
-Die Sim-Kontrolle (Statevector, Qiskit 2.x, E1-E4 + 9-Basis-Tomographie,
-Fidelität ~1.0) ist deterministisch nachbaubar; Schaltkreis-Beschreibungen
-folgen in einem künftigen Update (Open-Source-Teil).
+## 5. Local simulation (reproducible)
+The simulation control (statevector, Qiskit 2.x, E1–E4 + 9-basis tomography,
+fidelity ~1.0) is deterministic and rebuildable; circuit descriptions will
+follow in a future update (open-source part).
 
-## Ehrliche Grenzen
-- Interne Journale/Guard-Logs sind privat; wöchentliche OpenTimestamps-
-  Anker (.ots) ihrer SHA-256-Wurzeln folgen (Meilenstein M3).
-- System-Selbstberichte sind markiert; unabhängige Zweitinstanz-Labels
-  (anderes Modell-Familie) sind in Bilanzen gekennzeichnet.
+## Honest limits
+- Internal training journals stay private; weekly OpenTimestamps anchors (.ots)
+  of their SHA-256 roots will be added (milestone M3).
+- System self-reports are marked as such; independent second-instance labels
+  (different model family) are identified in the audit balances.

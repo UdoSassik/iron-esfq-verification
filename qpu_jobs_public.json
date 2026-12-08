@@ -1,5 +1,5 @@
 {
- "hinweis": "IBM-QPU-Job-Rohdaten (counts) + Receipt-Hashes. Job-IDs sind im IBM-Quantum-Konto des Betreibers auditierbar; Dritt-Verifikation laeuft ueber Hashes, Counts, Zeitstempel und die nachrechenbaren Erwartungs-Tabellen.",
+ "note": "Raw data of IBM QPU jobs (counts) + receipt hashes. Job IDs are auditable inside the operator's IBM Quantum account; third-party verification works via hashes, counts, timestamps and the recomputable expectation tables (erwartung_iron).",
  "n_jobs": 10,
  "jobs": [
   {

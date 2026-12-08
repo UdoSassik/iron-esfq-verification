@@ -1,43 +1,46 @@
-# IRON1 ESFQ — Öffentliche Verifizierung (Public Verification)
+# IRON1 ESFQ — Public Verification
 
-Dieses Repo macht die Mess- und Integritäts-Behauptungen des IRON1-ESFQ-Projekts
-ohne Insider-Zugang nachprüfbar. Es ergänzt den LinkedIn-Post (Kritik-Punkt
-„fehlende öffentliche Verifizierbarkeit", 07.12.2026 — berechtigt, hier ist die Antwort).
+This repository makes the measurement and integrity claims of the IRON1 ESFQ
+project verifiable without insider access. It answers the criticism raised on
+the project's LinkedIn post ("missing public verifiability", 2026-12-07 —
+a fair point; here is the evidence).
 
-## Was hier liegt
-- `score_kurve_public.json` — Kennzahlen der nächtlichen Voll-Batterien (228 Checks,
-  10 Dimensionen, fixer Seed 42): Gesamtscore, Dimensionen, Dauer, Kollaps-Check,
-  Quanten-Auslastung. Keine Pfade, keine Interna.
-- `qpu_jobs_public.json` — **Rohdaten** aller IBM-QPU-Jobs: Job-ID, Backend, Shots,
-  **Counts**, versiegelte Erwartungs-Tabellen, Receipt-SHA-256.
-- `siegel_register.json` — Orakel-Siegel (SHA-256, VOR den Runden auf Backup-Commit
-  geschrieben) + Kalibrier-Konstanten-Siegel.
-- `orakel_mining_en_VERBRAUCHT.json` — Beispiel eines vollständigen Orakels
-  (Erwart-Werte publiziert NACHDEM die Runde gelaufen ist — Anti-Papagei-Regel).
-- `VERIFY.md` — Schritt-für-Schritt-Nachprüfung für Dritte (in Arbeit).
+## Contents
+- `score_kurve_public.json` — metrics of the nightly full batteries (228 checks,
+  10 dimensions, fixed seed 42): overall score, dimensions, duration, collapse
+  check, quantum-utilization ratio. No paths, no internals.
+- `qpu_jobs_public.json` — **raw data** of all IBM QPU jobs: job ID, backend,
+  shots, **counts**, sealed expectation tables, receipt SHA-256.
+- `siegel_register.json` — oracle seals (SHA-256, committed to backup media
+  BEFORE the rounds) + calibration-constant seals.
+- `mining_en_oracle_USED.json` — a complete oracle example (expected values
+  published AFTER the round ran — anti-parroting rule).
+- `VERIFY.md` — step-by-step third-party verification guide.
 
-## Ehrliche Grenzen (was dieses Repo NICHT leistet)
-- **IBM-Job-IDs** sind nur im Konto des Betreibers direkt auditierbar. Für Dritte
-  prüfbar sind: Counts + SHA-256-Ketten + Zeitstempel + Nachrechenbarkeit der
-  Erwartungs-Tabellen (lokal per Qiskit-Simulation, Skripte folgen).
-- **Interne Trainings-Journale** bleiben privat (Privacy). Ihre SHA-256-Wurzeln
-  werden wöchentlich via OpenTimestamps blockchain-verankert (`.ots`-Dateien hier).
-- Selbstberichte des Systems sind als solche markiert; unabhängige Instanzen
-  (Zweitmodell-Labels, SH-Reviews) sind in den Bilanzen gekennzeichnet.
+## Honest limits (what this repo does NOT provide)
+- **IBM job IDs** are directly auditable only inside the operator's account.
+  What third parties CAN verify: counts + SHA-256 chains + timestamps +
+  recomputability of the expectation tables (local Qiskit simulation; scripts
+  to follow).
+- **Internal training journals** stay private (privacy). Their SHA-256 roots
+  are anchored weekly via OpenTimestamps (`.ots` files, milestone M3).
+- System self-reports are marked as such; independent second-instance labels
+  (different model family) are identified in the audit balances.
 
-## Methodik in einem Absatz
-Jede Nacht läuft eine Voll-Batterie (fester Seed, offline + live), jede QPU-Runde
-hat ein VOR der Ausführung versiegeltes Orakel (SHA-256-Commit auf Backup-Medium),
-jede Code-Änderung durchläuft Review-Kette (unabhängige Zweitinstanz + Security-Gate)
-und jede Behauptung im Journal trägt Beleg-Pflicht (Pfad-Zitate werden maschinell
-gegen den Dateisystem-Status geprüft — Test-Path-Sensorik).
+## Method in one paragraph
+Every night a full battery runs (fixed seed, offline + live legs). Every QPU
+round has an oracle sealed BEFORE execution (SHA-256 commit to backup media).
+Every code change passes a review chain (independent second instance +
+security gate). Every claim in the journals carries a proof obligation
+(file-path citations are machine-checked against the filesystem — Test-Path
+sensorics; unproven repeated claims are flagged as proof-refusal).
 
-## Nachprüfen (Quickstart)
+## Quick check
 ```
-sha256sum qpu_jobs_public.json        # gegen Commit-Hashes im Repo-Log
+sha256sum qpu_jobs_public.json        # compare with commit-log hashes
 python -c "import json;d=json.load(open('qpu_jobs_public.json'));print(d['n_jobs'])"
 ```
-Details: VERIFY.md (in Arbeit).
+Details: `VERIFY.md`.
 
-Kontakt/Lizenz-Hinweis: Daten CC-BY-4.0 (Namensnennung „IRON1 ESFQ Projekt"),
-Code im Repo MIT, soweit nicht anders vermerkt.
+License: data CC-BY-4.0 (attribution "IRON1 ESFQ project"); code MIT unless
+stated otherwise.

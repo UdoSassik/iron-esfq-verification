@@ -1,7 +1,7 @@
 {
- "quelle": "naechtliche Voll-Batterie (228 Checks, 10 Dimensionen), Seed fix 42, offline+live",
- "n_naechte": 14,
- "naechte": [
+ "source": "Nightly full battery (228 checks, 10 dimensions), fixed seed 42, offline + live legs",
+ "n_nights": 14,
+ "nights": [
   {
    "datum": "2026-11-24",
    "gesamt": "228/228",
