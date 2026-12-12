@@ -1,5 +1,5 @@
 {
- "note": "Sealed oracles (sha256, committed to backup media BEFORE the rounds) + calibration-constants seal. Oracle expected values are published only AFTER the corresponding round has run (anti-parroting rule). Internal source documents are in German (project working language); published raw-data fields are unmodified.",
+ "note": "Sealed oracles (sha256, committed to backup media BEFORE the rounds) + calibration-constants seal. Oracle expected values published only AFTER the round ran (anti-parroting). Internal source documents are German; published raw-data fields are unmodified.",
  "seals": [
   {
    "commit": "M1_Orakel_D1_QINFO",

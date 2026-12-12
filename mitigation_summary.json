@@ -1,0 +1,89 @@
+{
+ "zeit_utc": "2026-12-05T15:41:44.012414+00:00",
+ "siegel": "ec5f80fdc5afe7602512934a9083963c",
+ "jobs": [
+  {
+   "job_id": "dca31j4aia7s73eqnnq0",
+   "exp": "E1",
+   "faktor": 1,
+   "laufzeit_s": 16.8
+  },
+  {
+   "job_id": "dca31n06hquc73a6sarg",
+   "exp": "E4",
+   "faktor": 1,
+   "laufzeit_s": 31.6
+  },
+  {
+   "job_id": "dca31v4o36ts73d3gca0",
+   "exp": "E1",
+   "faktor": 3,
+   "laufzeit_s": 11.1
+  },
+  {
+   "job_id": "dca321o6hquc73a6sbfg",
+   "exp": "E4",
+   "faktor": 3,
+   "laufzeit_s": 32.1
+  },
+  {
+   "job_id": "dca32a06hquc73a6sbt0",
+   "exp": "E1",
+   "faktor": 5,
+   "laufzeit_s": 11.2
+  },
+  {
+   "job_id": "dca32cso36ts73d3gd20",
+   "exp": "E4",
+   "faktor": 5,
+   "laufzeit_s": 31.4
+  }
+ ],
+ "shots": 10000,
+ "E1": {
+  "roh_faktoren": [
+   0.9689,
+   0.9766,
+   0.9713
+  ],
+  "zne_richardson": 0.9602,
+  "readout_korr": 1.0,
+  "theorie": 1.0
+ },
+ "E4": {
+  "pauli_roh_f1": {
+   "XX": 0.9392,
+   "XY": -0.0264,
+   "XZ": -0.0442,
+   "YX": -0.0046,
+   "YY": -0.9296,
+   "YZ": -0.046,
+   "ZX": -0.0626,
+   "ZY": -0.0222,
+   "ZZ": 0.9386
+  },
+  "pauli_zne": {
+   "XX": 0.9385,
+   "XY": -0.0072,
+   "XZ": -0.0548,
+   "YX": 0.0112,
+   "YY": -0.9247,
+   "YZ": -0.0471,
+   "ZX": -0.0705,
+   "ZY": -0.0069,
+   "ZZ": 0.9306
+  },
+  "F_roh": 0.9519,
+  "F_zne": 0.9485,
+  "F_readout_korr": 0.9984,
+  "theorie": 1.0
+ },
+ "kalibrier_snapshot": {
+  "ts_utc": "2026-12-05T15:39:27.541110+00:00",
+  "backend": "ibm_marrakesh",
+  "qubit_properties_error": "'method' object is not iterable",
+  "readout_hinweis": "Readout-Fehler werden pro Job NICHT retroaktiv behauptet; wo noetig, eigene Messung via E1-artige Readout-Kalibrier-Schaltung planen."
+ },
+ "hinweis": "Zahlen = Harness nach Irons Methoden-Spec; sein ANALYSE-MIT-Code geht mit Konzept-Befunden in seine Feedback-Runde",
+ "note": "Aggregate results of the mitigation session (ZNE folding 1/3/5 + Richardson). HONEST NEGATIVE RESULT: ZNE landed BELOW raw (Kippbedingung fired correctly); readout self-matrix correction was circular (overfit artifact, predicted by Iron's own analysis finding Q1). Per-job receipts for these runs are not yet published; aggregates come from the session result file. See session report for the full honest interpretation."
+}

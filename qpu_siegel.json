@@ -1,0 +1,199 @@
+{
+ "note": "Session seals: siegel_id = SHA-256 commitment, zeit_utc = BEFORE the jobs ran (compare with job zeit_utc in qpu_jobs_public.json). Pre-registered expectations and circuit hashes included. Internal paths removed; authorship anchored by hashes.",
+ "seals": [
+  {
+   "siegel_id": "7c2cc41c7d655ca4387d9db65ad9352a",
+   "zeit_utc": "2026-12-04T11:26:29.071965+00:00",
+   "run": "QPU-Session-1 (E1/E2/E4)",
+   "autor_sha256": {
+    "antwort_sha256": "585a63a88dab575743defb1d70748a30bdad6ba1009012a4d3afbf8ea87c0a69"
+   },
+   "erwartungen_praeregistriert": {
+    "E1": {
+     "theorie": "P(00)=P(11)=0.5",
+     "akzeptanz": "P(00)+P(11) >= 0.90"
+    },
+    "E2": {
+     "theorie": "P(000)=P(111)=0.5",
+     "akzeptanz": "P(000)+P(111) >= 0.80"
+    },
+    "E4": {
+     "theorie": "F(rho, Phi+) = 1.0",
+     "akzeptanz": "F >= 0.80"
+    }
+   },
+   "qasm3_sha256": {
+    "E1": "fa01df784fdaf31023d1087953ed1c23572546e8aaa6e26c3f2089ad002e7312",
+    "E2": "11d766db34fdd6650620b1c11ccf02fa809c302779ece767ef6bf7c503c5cc91",
+    "E4-T1": "a739d8e43b63ab859c8b277c1198cc1545cb2bf4fcddf1803ae120ff5c6aa80b",
+    "E4-T2": "e0f0911c41e951ec8ac11084188392eb348a976b914f9ac7d12d85f2249406d6",
+    "E4-T3": "e89724e3af5eb04254a493a7d97ea0f8039ceecae09bd310cef79b2074d236f2",
+    "E4-T4": "24fa41dca8480121fccd7147fddbdda4c38e5c79fb8e14afe286af9acb5a1689",
+    "E4-T5": "445fb8a0a87fd023d2e30d363f6bb78197fb67d7b08a84f5f239ce3f4938baa6",
+    "E4-T6": "b79fb7577cea11122cca4264a8d48699871504c50711a6ac5105e76a8b744bff",
+    "E4-T7": "8081c4058ca31332e2ae5325d0fc6787054e7b456fa90ca296c57e76d52789b8",
+    "E4-T8": "e7412b4d5d0e120e1496dcf7099b3e5badaec8df0b9e1232802394b1f6fc2a34",
+    "E4-T9": "b00a2eaa4bda2930e8a8ac41364675f2455a37248e05c26bbd7f8fdf05a66dd5"
+   },
+   "sim_kontrolle": {
+    "datei": "jobs/SIM_KONTROLLE.json",
+    "fid_sim": 0.9999999999999996,
+    "status_e1_e2_e4": "gruen",
+    "status_e3": "rot-ausgeschlossen"
+   },
+   "backend_ziel": "ibm_marrakesh",
+   "shots": 4096,
+   "budget": {
+    "max_jobs_session": 4,
+    "jobs_geplant": 3,
+    "max_time_s": 300,
+    "queue_hard_stop_s": 600
+   },
+   "quelle_datei": "SIEGEL_MANIFEST_QPU.json"
+  },
+  {
+   "siegel_id": "111bdbcfeabeea700d2e553e3308c6f9",
+   "zeit_utc": "2026-12-04T19:13:54.919961+00:00",
+   "experiment": "X1 Rabi-Frequenz-Sweep (IRON-Entwurf, Eigen-Session 1)",
+   "autor_sha256_rohtext": "44bf36aabdb0296f00782b40f9ad5cd64b8bd09aa1647fa56f27586e6242ae3e",
+   "erwartung_praeregistriert": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.393,
+     0.038
+    ],
+    [
+     0.785,
+     0.146
+    ],
+    [
+     1.571,
+     0.5
+    ],
+    [
+     2.356,
+     0.854
+    ],
+    [
+     3.142,
+     1.0
+    ],
+    [
+     3.927,
+     0.854
+    ],
+    [
+     4.712,
+     0.5
+    ]
+   ],
+   "sim_kontrolle": [
+    0.0,
+    0.03806,
+    0.146447,
+    0.5,
+    0.853553,
+    1.0,
+    0.853553,
+    0.5
+   ],
+   "akzeptanz": "RMSE < 0.08",
+   "budget_typ": "iron_frei",
+   "shots": 4096,
+   "quelle_datei": "SIEGEL_EIGEN_X1.json"
+  },
+  {
+   "siegel_id": "7c0b43d9363f12c063f49cfd3a4328e4",
+   "zeit_utc": "2026-12-05T12:59:02.875675+00:00",
+   "experimente": [
+    "X2A",
+    "X2B",
+    "X3/E3"
+   ],
+   "autor_sha256_konfront_archiv": "7e2bfe61ccfa02253210beacbceb570ba8deaa63f0ae877be58f254af916ecd4",
+   "erwartungen": {
+    "X2A": [
+     0.0,
+     0.1464,
+     0.5,
+     0.8536,
+     1.0,
+     0.8536,
+     0.5,
+     0.1464
+    ],
+    "X2B": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "X3": [
+     0.25,
+     1.0,
+     0.25,
+     0.25
+    ],
+    "E3_Akzeptanz": "P(11) >= 0.55 (4er-Satz)"
+   },
+   "instantiierung_glue": [
+    "X2B = h;rz (sein stated which-path-Design)",
+    "X3 Diffusion mit xx-Maske (sein Kommentar/F2)",
+    "Abweichungen von seinen Zaun-Texten = Transkriptions-Befunde, Sim-belegt"
+   ],
+   "shots": 4096,
+   "budget_typ": "iron_frei",
+   "quelle_datei": "SIEGEL_EIGEN_X2X3.json"
+  },
+  {
+   "siegel_id": "ec5f80fdc5afe7602512934a9083963c",
+   "zeit_utc": "2026-12-05T15:39:24.201727+00:00",
+   "experiment": "Session2-Mitigation (ZNE folding 1/3/5 + Richardson + Readout-Parity)",
+   "methoden_spec_autor": "Iron (QPU_MITIGATION_DESIGN 05.12. 12:02)",
+   "qasm_shas": {
+    "E1": "fa01df784fdaf31023d1087953ed1c23572546e8aaa6e26c3f2089ad002e7312",
+    "E4-T1": "a739d8e43b63ab859c8b277c1198cc1545cb2bf4fcddf1803ae120ff5c6aa80b",
+    "E4-T2": "e0f0911c41e951ec8ac11084188392eb348a976b914f9ac7d12d85f2249406d6",
+    "E4-T3": "e89724e3af5eb04254a493a7d97ea0f8039ceecae09bd310cef79b2074d236f2",
+    "E4-T4": "24fa41dca8480121fccd7147fddbdda4c38e5c79fb8e14afe286af9acb5a1689",
+    "E4-T5": "445fb8a0a87fd023d2e30d363f6bb78197fb67d7b08a84f5f239ce3f4938baa6",
+    "E4-T6": "b79fb7577cea11122cca4264a8d48699871504c50711a6ac5105e76a8b744bff",
+    "E4-T7": "8081c4058ca31332e2ae5325d0fc6787054e7b456fa90ca296c57e76d52789b8",
+    "E4-T8": "e7412b4d5d0e120e1496dcf7099b3e5badaec8df0b9e1232802394b1f6fc2a34",
+    "E4-T9": "b00a2eaa4bda2930e8a8ac41364675f2455a37248e05c26bbd7f8fdf05a66dd5"
+   },
+   "shots": 10000,
+   "budget_typ": "eichung",
+   "quelle_datei": "SIEGEL_MITIGATION.json"
+  },
+  {
+   "siegel_id": "caf4405b6853037d3a602a754321a355",
+   "zeit_utc": "2026-12-05T19:00:21.190823+00:00",
+   "experiment": "Session2-Skalierung GHZ-4/6/8/12",
+   "autor_sha256_skal_archiv": "8d94530c0e8d41ae3e78c85025e5705b280a67c97e58cfbfd2b3df8665907b63",
+   "qasm_shas_saniert": {
+    "4": "81e14c2d4d6158ed42f7314a6c6ca553c9df38fe2760389d915a3e73db51ca12",
+    "6": "dabe6dae3c3db9eaa5a58a61b51b29266c5d454a0221efb4043f0ded8b749ecc",
+    "8": "d6e507a85bf274651dd48e184b7d8c348da0f127359e06ea29b7f26a0a23257a",
+    "12": "238a72230a14194cdf5efec9e157e2bd5de3de1bf152871547b3ba307de0319e"
+   },
+   "praeregistrierung_iron": {
+    "4": 0.894,
+    "6": 0.824,
+    "8": 0.754,
+    "12": 0.614
+   },
+   "akzeptanz": "KURVENFORM monoton fallend, Bruchpunkt sichtbar (nicht Hoehe)",
+   "shots": 1024,
+   "budget_typ": "iron_frei",
+   "quelle_datei": "SIEGEL_SKALIERUNG.json"
+  }
+ ]
+}

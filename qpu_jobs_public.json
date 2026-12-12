@@ -1,10 +1,10 @@
 {
- "note": "Raw data of IBM QPU jobs (counts) + receipt hashes. Job IDs are auditable inside the operator's IBM Quantum account; third-party verification works via hashes, counts, timestamps and the recomputable expectation tables (erwartung_iron).",
+ "note": "Raw data of IBM QPU jobs: counts UNCHANGED (two schemas: dict-of-circuits / list-of-circuits), shots, timestamps, pre-registered expectations (erwartung, sealed BEFORE execution - see qpu_siegel.json), recomputed verdicts (urteil, method+source attributed), circuit provenance hashes (schaltung). receipt_sha256 anchors the PRIVATE original receipt (operator-verifiable; third parties verify via counts+physics+hashes). Job IDs are auditable inside the operator's IBM Quantum account.",
  "n_jobs": 10,
  "jobs": [
   {
    "job_id": "dc9a82i47qes73bj8m6g",
-   "label": null,
+   "experiment": "E1",
    "zeit_utc": "2026-12-04T11:26:48.510131+00:00",
    "backend": "ibm_marrakesh",
    "shots": 4096,
@@ -16,13 +16,41 @@
      "10": 29
     }
    },
-   "urteil": null,
-   "erwartung": null,
-   "receipt_sha256": "a88c04630dd5e451ba06fcf0a6b0d5aeded07e0b304e804397214ebdbb8a5324"
+   "erwartung": {
+    "E1": {
+     "theorie": "P(00)=P(11)=0.5",
+     "akzeptanz": "P(00)+P(11) >= 0.90"
+    },
+    "E2": {
+     "theorie": "P(000)=P(111)=0.5",
+     "akzeptanz": "P(000)+P(111) >= 0.80"
+    },
+    "E4": {
+     "theorie": "F(rho, Phi+) = 1.0",
+     "akzeptanz": "F >= 0.80"
+    }
+   },
+   "urteil": {
+    "metrik": "P(00)+P(11)",
+    "wert": 0.9341,
+    "akzeptanz": ">= 0.90",
+    "gruen": true,
+    "quelle": "recomputed from counts; SESSION1_ERGEBNIS.schnell_bewertung"
+   },
+   "receipt_sha256": "a88c04630dd5e451ba06fcf0a6b0d5aeded07e0b304e804397214ebdbb8a5324",
+   "schaltung": {
+    "E1": {
+     "qasm3_sha256": "fa01df784fdaf31023d1087953ed1c23572546e8aaa6e26c3f2089ad002e7312",
+     "depth": 8,
+     "ops": 12,
+     "transpile_opt_level": 1,
+     "seed": 42
+    }
+   }
   },
   {
    "job_id": "dc9a85co36ts73d2a7tg",
-   "label": null,
+   "experiment": "E2",
    "zeit_utc": "2026-12-04T11:26:59.449407+00:00",
    "backend": "ibm_marrakesh",
    "shots": 4096,
@@ -38,13 +66,41 @@
      "010": 2
     }
    },
-   "urteil": null,
-   "erwartung": null,
-   "receipt_sha256": "495735ef1d746019e046910fff34d25237f70d0394599877a35ba2fc1cd4371f"
+   "erwartung": {
+    "E1": {
+     "theorie": "P(00)=P(11)=0.5",
+     "akzeptanz": "P(00)+P(11) >= 0.90"
+    },
+    "E2": {
+     "theorie": "P(000)=P(111)=0.5",
+     "akzeptanz": "P(000)+P(111) >= 0.80"
+    },
+    "E4": {
+     "theorie": "F(rho, Phi+) = 1.0",
+     "akzeptanz": "F >= 0.80"
+    }
+   },
+   "urteil": {
+    "metrik": "P(000)+P(111)",
+    "wert": 0.9263,
+    "akzeptanz": ">= 0.80",
+    "gruen": true,
+    "quelle": "recomputed from counts; SESSION1_ERGEBNIS.schnell_bewertung"
+   },
+   "receipt_sha256": "495735ef1d746019e046910fff34d25237f70d0394599877a35ba2fc1cd4371f",
+   "schaltung": {
+    "E2": {
+     "qasm3_sha256": "11d766db34fdd6650620b1c11ccf02fa809c302779ece767ef6bf7c503c5cc91",
+     "depth": 12,
+     "ops": 20,
+     "transpile_opt_level": 1,
+     "seed": 42
+    }
+   }
   },
   {
    "job_id": "dc9a8806hquc73a5meig",
-   "label": null,
+   "experiment": "E4",
    "zeit_utc": "2026-12-04T11:27:20.704729+00:00",
    "backend": "ibm_marrakesh",
    "shots": 4096,
@@ -104,13 +160,108 @@
      "10": 25
     }
    },
-   "urteil": null,
-   "erwartung": null,
-   "receipt_sha256": "3a513b3a5d6f8c405165cfbcfca2f777b7dbed084f9c89f03386194e28e7df91"
+   "erwartung": {
+    "E1": {
+     "theorie": "P(00)=P(11)=0.5",
+     "akzeptanz": "P(00)+P(11) >= 0.90"
+    },
+    "E2": {
+     "theorie": "P(000)=P(111)=0.5",
+     "akzeptanz": "P(000)+P(111) >= 0.80"
+    },
+    "E4": {
+     "theorie": "F(rho, Phi+) = 1.0",
+     "akzeptanz": "F >= 0.80"
+    }
+   },
+   "urteil": {
+    "metrik": "F(rho,Phi+) = (1+<XX>-<YY>+<ZZ>)/4",
+    "wert": 0.9008,
+    "akzeptanz": ">= 0.80",
+    "gruen": true,
+    "pauli": {
+     "XX": 0.8638,
+     "XY": -0.0132,
+     "XZ": -0.0327,
+     "YX": 0.0176,
+     "YY": -0.8652,
+     "YZ": -0.0454,
+     "ZX": -0.0874,
+     "ZY": -0.041,
+     "ZZ": 0.874
+    },
+    "quelle": "recomputed from 9-basis counts; SESSION1_ERGEBNIS.schnell_bewertung"
+   },
+   "receipt_sha256": "3a513b3a5d6f8c405165cfbcfca2f777b7dbed084f9c89f03386194e28e7df91",
+   "schaltung": {
+    "E4-T1": {
+     "qasm3_sha256": "a739d8e43b63ab859c8b277c1198cc1545cb2bf4fcddf1803ae120ff5c6aa80b",
+     "depth": 8,
+     "ops": 12,
+     "transpile_opt_level": 1,
+     "seed": 42
+    },
+    "E4-T2": {
+     "qasm3_sha256": "e0f0911c41e951ec8ac11084188392eb348a976b914f9ac7d12d85f2249406d6",
+     "depth": 8,
+     "ops": 13,
+     "transpile_opt_level": 1,
+     "seed": 42
+    },
+    "E4-T3": {
+     "qasm3_sha256": "e89724e3af5eb04254a493a7d97ea0f8039ceecae09bd310cef79b2074d236f2",
+     "depth": 8,
+     "ops": 15,
+     "transpile_opt_level": 1,
+     "seed": 42
+    },
+    "E4-T4": {
+     "qasm3_sha256": "24fa41dca8480121fccd7147fddbdda4c38e5c79fb8e14afe286af9acb5a1689",
+     "depth": 8,
+     "ops": 12,
+     "transpile_opt_level": 1,
+     "seed": 42
+    },
+    "E4-T5": {
+     "qasm3_sha256": "445fb8a0a87fd023d2e30d363f6bb78197fb67d7b08a84f5f239ce3f4938baa6",
+     "depth": 8,
+     "ops": 13,
+     "transpile_opt_level": 1,
+     "seed": 42
+    },
+    "E4-T6": {
+     "qasm3_sha256": "b79fb7577cea11122cca4264a8d48699871504c50711a6ac5105e76a8b744bff",
+     "depth": 8,
+     "ops": 15,
+     "transpile_opt_level": 1,
+     "seed": 42
+    },
+    "E4-T7": {
+     "qasm3_sha256": "8081c4058ca31332e2ae5325d0fc6787054e7b456fa90ca296c57e76d52789b8",
+     "depth": 8,
+     "ops": 15,
+     "transpile_opt_level": 1,
+     "seed": 42
+    },
+    "E4-T8": {
+     "qasm3_sha256": "e7412b4d5d0e120e1496dcf7099b3e5badaec8df0b9e1232802394b1f6fc2a34",
+     "depth": 6,
+     "ops": 10,
+     "transpile_opt_level": 1,
+     "seed": 42
+    },
+    "E4-T9": {
+     "qasm3_sha256": "b00a2eaa4bda2930e8a8ac41364675f2455a37248e05c26bbd7f8fdf05a66dd5",
+     "depth": 8,
+     "ops": 12,
+     "transpile_opt_level": 1,
+     "seed": 42
+    }
+   }
   },
   {
    "job_id": "dc9l0lko36ts73d2stbg",
-   "label": null,
+   "experiment": "X1",
    "zeit_utc": "2026-12-04T23:42:03.621392+00:00",
    "backend": "ibm_marrakesh",
    "shots": 4096,
@@ -148,7 +299,6 @@
      "1": 2077
     }
    ],
-   "urteil": "GRUEN",
    "erwartung": [
     [
      0.0,
@@ -183,11 +333,38 @@
      0.5
     ]
    ],
-   "receipt_sha256": "85cf41b07adc01e970877ce57aab7f846e1685ad15a6767d3f2b857984f94902"
+   "urteil": {
+    "metrik": "RMSE gegen sin^2(theta/2)-Kurve",
+    "wert": 0.0055,
+    "akzeptanz": "< 0.08",
+    "gruen": true,
+    "measured_P1": [
+     0.0015,
+     0.0415,
+     0.1499,
+     0.4978,
+     0.8501,
+     0.9912,
+     0.8457,
+     0.5071
+    ],
+    "quelle": "recomputed from counts; BERICHT_QPU_SESSION2 §2 (0.0055)"
+   },
+   "receipt_sha256": "85cf41b07adc01e970877ce57aab7f846e1685ad15a6767d3f2b857984f94902",
+   "theta_werte": [
+    0.0,
+    0.393,
+    0.785,
+    1.571,
+    2.356,
+    3.142,
+    3.927,
+    4.712
+   ]
   },
   {
    "job_id": "dca0mesaia7s73eqk8kg",
-   "label": "JOB-X2",
+   "experiment": "X2",
    "zeit_utc": "2026-12-05T12:59:39.367406+00:00",
    "backend": "ibm_marrakesh",
    "shots": 4096,
@@ -257,7 +434,6 @@
      "1": 2078
     }
    ],
-   "urteil": null,
    "erwartung": {
     "X2A": [
      0.0,
@@ -287,11 +463,19 @@
     ],
     "E3_Akzeptanz": "P(11) >= 0.55 (4er-Satz)"
    },
+   "urteil": {
+    "X2A_RMSE": 0.0104,
+    "X2B_RMSE_gegen_0.5": 0.0085,
+    "X2B_Sichtbarkeit_X": 0.9795,
+    "akzeptanz": "RMSE < 0.10 (X2A) / < 0.05 (X2B)",
+    "gruen": true,
+    "quelle": "SESSION2_X2X3_ERGEBNIS.bewertung (counts: 16 = 8 Phasen x A/B)"
+   },
    "receipt_sha256": "2d39404fbb31f09b387d7392c66632d66fcd2130929b3b72bb1603c244de1b03"
   },
   {
    "job_id": "dca0mlkaia7s73eqk8s0",
-   "label": "JOB-X3-E3",
+   "experiment": "X3",
    "zeit_utc": "2026-12-05T12:59:55.727636+00:00",
    "backend": "ibm_marrakesh",
    "shots": 4096,
@@ -321,7 +505,6 @@
      "01": 1005
     }
    ],
-   "urteil": null,
    "erwartung": {
     "X2A": [
      0.0,
@@ -351,11 +534,24 @@
     ],
     "E3_Akzeptanz": "P(11) >= 0.55 (4er-Satz)"
    },
+   "urteil": {
+    "P11_k0_bis_k3": [
+     0.2551,
+     0.9436,
+     0.2488,
+     0.2412
+    ],
+    "metrik": "RMSE gegen [0.25,1.0,0.25,0.25]",
+    "wert": 0.0287,
+    "akzeptanz": "< 0.12; E3(k=1) >= 0.55",
+    "gruen": true,
+    "quelle": "recomputed from counts; SESSION2_X2X3_ERGEBNIS.bewertung"
+   },
    "receipt_sha256": "1bc6d26196d929160a7ebb360633674a060d67656c785734f4c027415502db9a"
   },
   {
    "job_id": "dca5vpko36ts73d3k99g",
-   "label": "GHZ-4",
+   "experiment": "GHZ-4",
    "zeit_utc": "2026-12-05T19:01:50.461867+00:00",
    "backend": "ibm_marrakesh",
    "shots": 1024,
@@ -373,13 +569,20 @@
     "0100": 1,
     "0011": 1
    },
-   "urteil": null,
    "erwartung": null,
+   "urteil": {
+    "metrik": "Populations-Ueberlapp (P(0^n)+P(1^n))/shots",
+    "wert": 0.918,
+    "praereg_iron": 0.894,
+    "akzeptanz": "monoton fallend mit n (Form-Check)",
+    "gruen": true,
+    "quelle": "recomputed from counts; SESSION2_SKALIERUNG_ERGEBNIS"
+   },
    "receipt_sha256": "a187470c1a4d316041786a10a10f9fb23832e659afa9d0fdf6b1cba673f06f18"
   },
   {
    "job_id": "dca600caia7s73eqro30",
-   "label": "GHZ-6",
+   "experiment": "GHZ-6",
    "zeit_utc": "2026-12-05T19:01:50.466611+00:00",
    "backend": "ibm_marrakesh",
    "shots": 1024,
@@ -413,13 +616,20 @@
     "101110": 1,
     "110110": 1
    },
-   "urteil": null,
    "erwartung": null,
+   "urteil": {
+    "metrik": "Populations-Ueberlapp (P(0^n)+P(1^n))/shots",
+    "wert": 0.8242,
+    "praereg_iron": 0.824,
+    "akzeptanz": "monoton fallend mit n (Form-Check)",
+    "gruen": true,
+    "quelle": "recomputed from counts; SESSION2_SKALIERUNG_ERGEBNIS"
+   },
    "receipt_sha256": "b4ad4bda09220f43727de659c05ff819a30f5905517e473be1493072fe21736e"
   },
   {
    "job_id": "dca601q47qes73bkioeg",
-   "label": "GHZ-8",
+   "experiment": "GHZ-8",
    "zeit_utc": "2026-12-05T19:01:50.473031+00:00",
    "backend": "ibm_marrakesh",
    "shots": 1024,
@@ -466,13 +676,20 @@
     "01111110": 1,
     "11100111": 1
    },
-   "urteil": null,
    "erwartung": null,
+   "urteil": {
+    "metrik": "Populations-Ueberlapp (P(0^n)+P(1^n))/shots",
+    "wert": 0.7744,
+    "praereg_iron": 0.754,
+    "akzeptanz": "monoton fallend mit n (Form-Check)",
+    "gruen": true,
+    "quelle": "recomputed from counts; SESSION2_SKALIERUNG_ERGEBNIS"
+   },
    "receipt_sha256": "3dd3debfac1e27df73ae4ce54badfd6ec920ebcd732505d41c009336ffecd6cc"
   },
   {
    "job_id": "dca604kaia7s73eqro90",
-   "label": "GHZ-12",
+   "experiment": "GHZ-12",
    "zeit_utc": "2026-12-05T19:01:50.479811+00:00",
    "backend": "ibm_marrakesh",
    "shots": 1024,
@@ -554,8 +771,15 @@
     "000000000011": 1,
     "001000000000": 1
    },
-   "urteil": null,
    "erwartung": null,
+   "urteil": {
+    "metrik": "Populations-Ueberlapp (P(0^n)+P(1^n))/shots",
+    "wert": 0.7227,
+    "praereg_iron": 0.614,
+    "akzeptanz": "monoton fallend mit n (Form-Check)",
+    "gruen": true,
+    "quelle": "recomputed from counts; SESSION2_SKALIERUNG_ERGEBNIS"
+   },
    "receipt_sha256": "730ce57749cadbada6f490274465b38495dbd0ddd228d403e09aa6730f242de5"
   }
  ]
