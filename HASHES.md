@@ -21,3 +21,5 @@ Verify: python verify_qpu.py (checks all hashes + physics + consistency).
 | score_kurve_public.json | 653e7c2574ce6dacbd163a04c6cb16642fd6c8e5ecf5c224f779589b31d5d1ae |
 | siegel_register.json | ddb270fed48a6d011bc20e18946065dc31b692a6506d9281f194ed134fbdb7b2 |
 | verify_qpu.py | 6eb50ea06fda99ef5d5148e966e3e87f1f760eb006612ee4aef399d8cd6f80f3 |
+| qpu156_januar_predictions.json | 35e65d833e3b4f57591c22cd86a55b32dedc7992c93caf8527d2d4c9831e47f9 |
+| qpu156_januar_siegel.json | b23039149e3a739af8de33fde1139bd81cd1fea4d10dbb641c838d10213cce99 |
