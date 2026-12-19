@@ -1,0 +1,13 @@
+{
+  "note": "Januar-QPU-156 circuits (IDEE-009 Phase 1). GHZ-n population overlap F; Mirror-4q survival P(return). Sealed BEFORE job. seed=42 deterministic.",
+  "qasm3_sha256": {
+    "GHZ-20.qasm": "6637cf68f4833074ff30b580c970655e2e637420f6426864240239ca981e187f",
+    "GHZ-32.qasm": "900f2d5488a8943e69e310a82c9c5a9da91b26a3fa628b01a9a4959f304d15d8",
+    "GHZ-50.qasm": "037388062520ac764a47913685231085c34e111683d5eebb732a411b1a884c4f",
+    "Mirror-4q-d10.qasm": "2b6622888a816e47caca7df6a8839c7308d9e545a4ed8a836418af05094ca763",
+    "Mirror-4q-d25.qasm": "2fe39ecbf362d077af7eac190e8da79156f19bda1fc47e43ac98fdd599ecec3d",
+    "Mirror-4q-d50.qasm": "4ca6766c2418fdedfa5a27bcc77d984fe71db87a84671d6a2eddad84569ac716",
+    "Mirror-4q-d100.qasm": "2f220756ae11bf8ab3fc0bf62fb334e957d0923de2404573af76d4f5425900ff",
+    "Mirror-4q-d200.qasm": "6f0a5121d8cf1a141ceede34e04d6232dcba38f6b35cd9543187fcebb8ed31fb"
+  }
+}
