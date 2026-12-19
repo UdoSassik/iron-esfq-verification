@@ -1,0 +1,10 @@
+﻿{
+    "siegel_id":  "35e65d833e3b4f57591c22cd86a55b32dedc7992c93caf8527d2d4c9831e47f9",
+    "zeit_utc":  "2026-12-19T19:27:45+00:00",
+    "run":  "Januar-QPU-156-Session (IDEE-009 Phase 1)",
+    "predictions_file":  "qpu156_januar_predictions.json",
+    "predictions_sha256":  "35e65d833e3b4f57591c22cd86a55b32dedc7992c93caf8527d2d4c9831e47f9",
+    "autor":  "Iron (IRON1 EVFQ) via OCL/Qwen",
+    "note":  "Pre-registration seal: SHA-256 commitment of predictions BEFORE any job. GitHub commit timestamp anchors the date. Jobs require operator authorization (600s cap). Circuits (QASM3) finalized+hashed before job.",
+    "status":  "PRE-REGISTERED, no job executed"
+}

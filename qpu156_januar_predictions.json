@@ -1,0 +1,107 @@
+﻿{
+    "note":  "PRE-REGISTERED predictions for the January Qubit-156 utilization experiment (IDEE-009 Phase 1). Predictions made by Iron (IRON1 EVFQ) BEFORE any job ran. Sealed via SHA-256 (see siegel_id) and committed to this public repository with a UTC timestamp BEFORE execution. Third parties verify: counts -\u003e metric recompute (verify_qpu.py), prediction intervals vs measured, seal timing (this commit date \u003c job date). Expectation values are population-overlap / survival probabilities, NOT full state fidelity (honest limit). No job executed yet (600 s/month cap, operator authorization required for QPU-live).",
+    "run":  "Januar-QPU-156-Session (IDEE-009 Phase 1)",
+    "autor":  "Iron (IRON1 EVFQ), prediction round 2026-12-19, via OCL/Qwen harness",
+    "zeit_utc":  "2026-12-19T19:27:45+00:00",
+    "backend_plan":  [
+                         "ibm_marrakesh",
+                         "ibm_fez"
+                     ],
+    "backend_qubits":  156,
+    "budget_cap_seconds":  600,
+    "metric_definitions":  {
+                               "GHZ":  "F = (P(0^n) + P(1^n)) / shots  (population overlap, no coherence term, NOT full fidelity)",
+                               "Mirror":  "P(return to |0..0\u003e) after forward+inverse random CZ layers (survival probability)"
+                           },
+    "witness_threshold":  {
+                              "GHZ":  "F \u003c 0.50 =\u003e genuine n-partite entanglement NOT witnessed (collapse criterion, pre-registered)"
+                          },
+    "prior_data_published":  {
+                                 "GHZ-4":  0.918,
+                                 "GHZ-6":  0.824,
+                                 "GHZ-8":  0.774,
+                                 "GHZ-12":  0.723,
+                                 "shots":  1024
+                             },
+    "predictions":  {
+                        "GHZ-20":  {
+                                       "wert":  0.62,
+                                       "intervall":  [
+                                                         0.55,
+                                                         0.70
+                                                     ],
+                                       "begruendung":  "Extrapolation der Prior-Kurve (4-\u003e12: 0.918-\u003e0.723, ~0.05/2q Abfall); 20q ~ 0.723 - 4*0.05 ~ 0.52, Dekohaerenz skaliert sublinear daher 0.62.",
+                                       "zeugen_unter_0.50_erwartet":  false
+                                   },
+                        "GHZ-32":  {
+                                       "wert":  0.42,
+                                       "intervall":  [
+                                                         0.30,
+                                                         0.55
+                                                     ],
+                                       "begruendung":  "32q jenseits Brechpunkt ~12; Dekohaerenz kumuliert ueber 16 zusaetzliche Qubits.",
+                                       "zeugen_unter_0.50_erwartet":  true
+                                   },
+                        "GHZ-50":  {
+                                       "wert":  0.18,
+                                       "intervall":  [
+                                                         0.08,
+                                                         0.30
+                                                     ],
+                                       "begruendung":  "50q weit ueber Brechpunkt; Population-Overlap dominiert durch Zufallsbelegung (2^50 Zustaende, shots begrenzen Aufloesung).",
+                                       "zeugen_unter_0.50_erwartet":  true
+                                   },
+                        "Mirror-10":  {
+                                          "wert":  0.85,
+                                          "intervall":  [
+                                                            0.75,
+                                                            0.95
+                                                        ],
+                                          "begruendung":  "10 CZ-Layer im kohaerenten Regime; Gate-Fehler ~1e-3 pro CZ, kumuliert ~1e-2."
+                                      },
+                        "Mirror-25":  {
+                                          "wert":  0.60,
+                                          "intervall":  [
+                                                            0.45,
+                                                            0.75
+                                                        ],
+                                          "begruendung":  "Exponentieller Abfall setzt ein; 25*1e-3 ~ 2.5e-2 kumuliert."
+                                      },
+                        "Mirror-50":  {
+                                          "wert":  0.35,
+                                          "intervall":  [
+                                                            0.20,
+                                                            0.50
+                                                        ],
+                                          "begruendung":  "Dekohaerenz dominiert; 50*1e-3 ~ 5e-2."
+                                      },
+                        "Mirror-100":  {
+                                           "wert":  0.12,
+                                           "intervall":  [
+                                                             0.05,
+                                                             0.20
+                                                         ],
+                                           "begruendung":  "Tief im NISQ-Regime; 100*1e-3 ~ 1e-1, exponentieller Abfall."
+                                       },
+                        "Mirror-200":  {
+                                           "wert":  0.03,
+                                           "intervall":  [
+                                                             0.01,
+                                                             0.08
+                                                         ],
+                                           "begruendung":  "200*1e-3 ~ 2e-1; P(return) nahe Zufallsbelegung, shots begrenzen Aufloesung."
+                                       }
+                    },
+    "uncertainty_selection":  {
+                                  "informativster_versuch":  "GHZ-32",
+                                  "begruendung":  "Groesste relative Streuung: Intervall [0.30,0.55] Breite 0.25, relativ ~60% um Mittelwert 0.42. 32q liegt am Brechpunkt wo kleine Modellabweichungen (Gate-Fehler-Rate, Crosstalk) die Vorhersage am staerksten verschieben. Entscheidet ob n-partite Verschraenkung nachweisbar oder kollabiert."
+                              },
+    "proof_plan":  [
+                       "Counts -\u003e F recompute: verify_qpu.py liest Shot-Counts, berechnet F direkt aus Counts (keine Vorab-Rundung).",
+                       "Zeugen-Check: F \u003c 0.50 =\u003e Kollaps-Kriterium erfuellt (n-partite Verschraenkung nicht nachweisbar).",
+                       "Mirror-Check: P(return) vs Tiefe Log-Plot, lineare Regression -\u003e Abfall-Rate (Gate-Fehler-Schaetzung), Vergleich mit Vorhersage-Intervallen.",
+                       "SHA-256-Siegel: diese Vorhersage-Datei vor dem Job gehasht + auf GitHub publiziert (dieser Commit). Ergebnis danach auf GitHub.",
+                       "Kein Job jetzt: 600s-Cap, Operator-Freigabe QPU-Live erforderlich."
+                   ],
+    "honest_limits":  "Population-Overlap ist keine volle Fidelity (kein Kohaerenz-Term). Mirror-Ueberlebens-Wahrscheinlichkeit ist kein voller RB-Fidelity-Claim. Vorhersagen sind Extrapolationen mit Unsicherheits-Intervallen, keine Garantien. Circuit-Instanziierungen (QASM3) werden vor dem Job finalisiert + gehasht."
+}
