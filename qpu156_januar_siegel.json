@@ -1,20 +1,29 @@
-﻿{
-    "siegel_id":  "35e65d833e3b4f57591c22cd86a55b32dedc7992c93caf8527d2d4c9831e47f9",
-    "zeit_utc":  "2026-12-19T19:27:45+00:00",
-    "run":  "Januar-QPU-156-Session (IDEE-009 Phase 1)",
-    "predictions_file":  "qpu156_januar_predictions.json",
-    "predictions_sha256":  "35e65d833e3b4f57591c22cd86a55b32dedc7992c93caf8527d2d4c9831e47f9",
-    "autor":  "Iron (IRON1 EVFQ) via OCL/Qwen",
-    "note":  "Pre-registration seal: SHA-256 commitment of predictions BEFORE any job. GitHub commit timestamp anchors the date. Jobs require operator authorization (600s cap). Circuits (QASM3) finalized+hashed before job.",
-    "status":  "PRE-REGISTERED, no job executed",
-    "qasm3_sha256":  {
-                         "GHZ-20.qasm":  "6637cf68f4833074ff30b580c970655e2e637420f6426864240239ca981e187f",
-                         "GHZ-32.qasm":  "900f2d5488a8943e69e310a82c9c5a9da91b26a3fa628b01a9a4959f304d15d8",
-                         "GHZ-50.qasm":  "037388062520ac764a47913685231085c34e111683d5eebb732a411b1a884c4f",
-                         "Mirror-4q-d10.qasm":  "2b6622888a816e47caca7df6a8839c7308d9e545a4ed8a836418af05094ca763",
-                         "Mirror-4q-d25.qasm":  "2fe39ecbf362d077af7eac190e8da79156f19bda1fc47e43ac98fdd599ecec3d",
-                         "Mirror-4q-d50.qasm":  "4ca6766c2418fdedfa5a27bcc77d984fe71db87a84671d6a2eddad84569ac716",
-                         "Mirror-4q-d100.qasm":  "2f220756ae11bf8ab3fc0bf62fb334e957d0923de2404573af76d4f5425900ff",
-                         "Mirror-4q-d200.qasm":  "6f0a5121d8cf1a141ceede34e04d6232dcba38f6b35cd9543187fcebb8ed31fb"
-                     }
+{
+    "siegel_id": "35e65d833e3b4f57591c22cd86a55b32dedc7992c93caf8527d2d4c9831e47f9",
+    "zeit_utc": "2026-12-19T19:27:45+00:00",
+    "run": "Januar-QPU-156-Session (IDEE-009 Phase 1)",
+    "predictions_file": "qpu156_januar_predictions.json",
+    "predictions_sha256": "35e65d833e3b4f57591c22cd86a55b32dedc7992c93caf8527d2d4c9831e47f9",
+    "autor": "Iron (IRON1 EVFQ) via OCL/Qwen",
+    "note": "Pre-registration seal: SHA-256 commitment of predictions BEFORE any job. GitHub commit timestamp anchors the date. Jobs require operator authorization (600s cap). Circuits (QASM3) finalized+hashed before job.",
+    "status": "PRE-REGISTERED, no job executed",
+    "qasm3_sha256": {
+        "GHZ-20.qasm": "6637cf68f4833074ff30b580c970655e2e637420f6426864240239ca981e187f",
+        "GHZ-32.qasm": "900f2d5488a8943e69e310a82c9c5a9da91b26a3fa628b01a9a4959f304d15d8",
+        "GHZ-50.qasm": "037388062520ac764a47913685231085c34e111683d5eebb732a411b1a884c4f",
+        "Mirror-4q-d10.qasm": "e2de3ca898f387065885e10ca16863f300adc9045e6bd9e8816c2ff47f2a4a65",
+        "Mirror-4q-d25.qasm": "9d3b1460aa2e33831d57187a5ee2610f46df8f5832c2e3cc90ce6cfd2ac77ab2",
+        "Mirror-4q-d50.qasm": "d2f61497e7468a5d4f3aa7ca133c3603ec643e00a2101bc76562577b1abd7269",
+        "Mirror-4q-d100.qasm": "952abeb949f0bc62afdfc8c2c99576db53c20d46653ae3b0debfe5b29d3e080e",
+        "Mirror-4q-d200.qasm": "c729ed1bf944eacdaa09e757fc9828afd95d12e7dc007ecd554019a006529b5c"
+    },
+    "circuit_correction": {
+        "date_utc": "2026-12-22T05:46:06+00:00",
+        "ledger": "L158",
+        "change": "Mirror sxdg -> x;sx inline (Physik-identisch, qiskit-stdgates hat sxdg nicht)",
+        "predictions_unchanged": true,
+        "siegel_id_unchanged": true,
+        "reason": "sxdg war nicht definiert -> Circuits nicht ladbar; Representation-Fix, Irons Vorhersagen bleiben gueltig",
+        "job_config_note": "Mirror-Transpile optimization_level=0 Pflicht (level=1 -> Identitaet-Simplify depth 1)"
+    }
 }
